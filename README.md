@@ -105,3 +105,33 @@ API documentation is available at <https://world.pages.gitlab.gnome.org/Phosh/ph
 [2]: debian/control
 [3]: src/phoc.ini.example
 [4]: https://docs.gtk.org/glib/running.html#environment-variables
+
+
+
+------------
+
+# Phoc Dockerfile
+This Dockerfile can be used to build and test phoc in an isolated
+environment.
+```bash
+
+docker build -t phoc-dev .
+```
+
+## Building phoc RPM inside the container
+To build the phoc RPM package, run the following command from the phoc, but keep the output RPMs outside the source tree
+
+```bash
+docker run --rm \
+  -v $(pwd)/phoc:/workspace:ro \
+  -v $(pwd)/rpmbuild:/root/rpmbuild \
+  phoc-dev \
+  bash -c "spectool -g -R phoc-dev.spec && rpmbuild -ba phoc-dev.spec"
+
+```
+
+
+To run a shell in the container:
+```bash
+docker run -it --rm phoc-dev /bin/bash
+```
