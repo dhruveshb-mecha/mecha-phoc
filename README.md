@@ -135,3 +135,15 @@ To run a shell in the container:
 ```bash
 docker run -it --rm phoc-dev /bin/bash
 ```
+
+The directory structure should look like this:
+
+```
+repo-root/
+├── phoc/                  ← source tree (this repo)
+│   ├── phoc-dev.spec
+│   ├── Dockerfile
+│   ├── meson.build
+│   └── src/
+└── rpmbuild/
+```
